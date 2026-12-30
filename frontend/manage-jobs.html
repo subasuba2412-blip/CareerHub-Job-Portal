@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Jobs | CareerHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/recruiter.css">
+    <link rel="stylesheet" href="css/manage-jobs.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <button type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <a href="recruiter.html" class="logo">
+            Career<span>Hub.</span>
+        </a>
+
+        <div class="header-right">
+
+            <span>
+                <i class="fa-solid fa-building"></i>
+                Recruiter
+            </span>
+
+            <button id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD LAYOUT -->
+    <div class="dashboard-layout">
+
+
+        <!-- RECRUITER SIDEBAR -->
+        <aside class="sidebar">
+
+            <h3>RECRUITER MENU</h3>
+
+            <a href="recruiter.html">
+
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+
+            </a>
+
+
+            <a href="post-job.html">
+
+                <i class="fa-solid fa-plus"></i>
+                Post a Job
+
+            </a>
+
+
+            <a href="manage-jobs.html" class="active">
+
+                <i class="fa-solid fa-briefcase"></i>
+                Manage Jobs
+
+            </a>
+
+
+            <a href="applicants.html">
+
+                <i class="fa-solid fa-users"></i>
+                Applicants
+
+            </a>
+
+
+            <a href="recruiter-settings.html">
+
+                <i class="fa-solid fa-gear"></i>
+                Settings
+
+            </a>
+
+        </aside>
+
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-content">
+
+            <div class="manage-jobs-container">
+
+
+                <!-- PAGE HEADING -->
+                <div class="manage-jobs-header">
+
+                    <div>
+
+                        <h1>Manage Jobs</h1>
+
+                        <p>
+                            View and manage your job postings.
+                        </p>
+
+                    </div>
+
+                    <a href="post-job.html" class="add-job-btn">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Post New Job
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- JOB SUMMARY -->
+                <div class="jobs-summary">
+
+
+                    <div class="summary-card">
+
+                        <h3 id="totalJobs">0</h3>
+
+                        <p>Total Jobs</p>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <h3 id="activeJobsCount">0</h3>
+
+                        <p>Active Jobs</p>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <h3 id="closedJobsCount">0</h3>
+
+                        <p>Closed Jobs</p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- JOBS TABLE -->
+                <div class="manage-jobs-table-container">
+
+                    <table class="manage-jobs-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Job Title</th>
+
+                                <th>Company</th>
+
+                                <th>Location</th>
+
+                                <th>Job Type</th>
+
+                                <th>Applicants</th>
+
+                                <th>Status</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="manageJobsTable">
+
+                            <tr>
+                                <td colspan="7">
+                                    Loading jobs...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <p id="manageJobsMessage"></p>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- LOGOUT -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const logoutBtn =
+                document.getElementById("logoutBtn");
+
+            if (logoutBtn) {
+
+                logoutBtn.addEventListener("click", function () {
+
+                    localStorage.removeItem("careerHubCurrentUser");
+
+                    window.location.href = "login.html";
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+
+    <!-- EXISTING JOB MANAGEMENT -->
+    <script src="js/manage-jobs.js"></script>
+
+    <!-- MOBILE SIDEBAR -->
+    <script src="js/mobile-menu.js"></script>
+
+</body>
+
+</html>

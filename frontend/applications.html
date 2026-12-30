@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - CareerHub</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/applications.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="dashboard-header">
+    <button type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open menu"
+        aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <a href="index.html" class="logo">Career<span>Hub.</span></a>
+    <div class="header-right">
+        <span><i class="fa-solid fa-user-circle"></i> Job Seeker</span>
+        <button id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+    </div>
+</header>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+    <h3>MENU</h3>
+
+    <a href="dashboard.html">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a href="jobs.html">
+        <i class="fa-solid fa-magnifying-glass"></i> Find Jobs
+    </a>
+
+    <a href="applications.html" class="active">
+        <i class="fa-solid fa-file-lines"></i> My Applications
+    </a>
+
+    <a href="profile.html">
+        <i class="fa-solid fa-user"></i> My Profile
+    </a>
+
+    <a href="settings.html">
+    <i class="fa-solid fa-gear"></i> Settings
+</a>
+</aside>
+
+    <main class="dashboard-content">
+
+        <div class="welcome-section">
+            <div>
+                <h1>My Applications</h1>
+                <p>Track and manage your job applications.</p>
+            </div>
+            <a href="jobs.html" class="browse-btn">
+                <i class="fa-solid fa-plus"></i> Find More Jobs
+            </a>
+        </div>
+
+        <section class="application-stats">
+
+            <div class="application-stat">
+                <i class="fa-solid fa-paper-plane"></i>
+                <div>
+                    <p>Total Applications</p>
+                    <h2 id="totalApplications">0</h2>
+                </div>
+            </div>
+
+            <div class="application-stat">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <p>Pending</p>
+                    <h2 id="pendingApplications">0</h2>
+                </div>
+            </div>
+
+            <div class="application-stat">
+                <i class="fa-solid fa-circle-check"></i>
+                <div>
+                    <p>Shortlisted</p>
+                    <h2 id="shortlistedApplications">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="applications-section">
+
+            <div class="applications-heading">
+                <h2>Application History</h2>
+
+                <select id="statusFilter">
+                    <option value="All">All Applications</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Shortlisted">Shortlisted</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div class="applications-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Job Position</th>
+                            <th>Company</th>
+                            <th>Location</th>
+                            <th>Applied Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applicationsTable">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                No applications found. Start applying for jobs!
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/applications.js"></script>
+<script src="js/mobile-menu.js"></script>
+</body>
+</html>

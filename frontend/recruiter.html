@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard - CareerHub</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/recruiter.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="dashboard-header">
+    <button type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open menu"
+        aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <a href="index.html" class="logo">Career<span>Hub.</span></a>
+    <div class="header-right">
+        <span><i class="fa-solid fa-building"></i> Recruiter</span>
+        <button id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+    </div>
+</header>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <h3>RECRUITER MENU</h3>
+        <a href="recruiter.html" class="active">
+            <i class="fa-solid fa-chart-pie"></i> Dashboard
+        </a>
+        <a href="post-job.html">
+            <i class="fa-solid fa-plus"></i> Post a Job
+        </a>
+        <a href="manage-jobs.html">
+            <i class="fa-solid fa-briefcase"></i> Manage Jobs
+        </a>
+        <a href="applicants.html">
+            <i class="fa-solid fa-users"></i> Applicants
+        </a>
+        <a href="recruiter-settings.html">
+            <i class="fa-solid fa-gear"></i> Settings
+        </a>
+    </aside>
+
+    <main class="dashboard-content">
+
+        <div class="welcome-section">
+            <div>
+                <h1>Recruiter Dashboard</h1>
+                <p>Manage your job postings and discover talented candidates.</p>
+            </div>
+
+            <a href="post-job.html" class="browse-btn">
+                <i class="fa-solid fa-plus"></i> Post New Job
+            </a>
+        </div>
+
+        <section class="recruiter-stats">
+
+            <div class="recruiter-stat">
+                <div class="recruiter-icon purple">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div>
+                    <p>Active Jobs</p>
+                    <h2 id="activeJobs">0</h2>
+                </div>
+            </div>
+
+            <div class="recruiter-stat">
+                <div class="recruiter-icon orange">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <p>Total Applicants</p>
+                    <h2 id="totalApplicants">0</h2>
+                </div>
+            </div>
+
+            <div class="recruiter-stat">
+                <div class="recruiter-icon green">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <div>
+                    <p>Shortlisted</p>
+                    <h2 id="totalShortlisted">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="recruiter-content">
+            <div class="recruiter-heading">
+                <h2>Recent Job Postings</h2>
+                <a href="manage-jobs.html">View All</a>
+            </div>
+
+            <div class="recruiter-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Location</th>
+                            <th>Job Type</th>
+                            <th>Applicants</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recruiterJobsTable">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                No jobs posted yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="js/recruiter.js"></script>
+<script src="js/mobile-menu.js"></script>
+</body>
+</html>

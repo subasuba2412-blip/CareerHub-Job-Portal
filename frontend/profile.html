@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Professional Profile | CareerHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+      <button type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open menu"
+        aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+        <div class="logo">
+            Career<span>Hub.</span>
+        </div>
+
+        <div class="header-right">
+            <span id="profileUserName">Job Seeker</span>
+
+            <button id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD LAYOUT -->
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+
+            <h4>MENU</h4>
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="jobs.html">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Find Jobs
+            </a>
+
+            <a href="applications.html">
+                <i class="fa-solid fa-file-lines"></i>
+                My Applications
+            </a>
+
+            <a href="profile.html" class="active">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+
+            <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="profile-container">
+
+            <div class="profile-heading">
+
+                <div>
+                    <h1>My Professional Profile</h1>
+
+                    <p>
+                        Build your professional identity and showcase
+                        your skills to recruiters.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE COMPLETION -->
+            <section class="profile-completion-card">
+
+                <div class="completion-info">
+
+                    <div>
+                        <h3>Profile Completion</h3>
+                        <p>Complete your profile to improve your job visibility.</p>
+                    </div>
+
+                    <h2 id="profileCompletion">0%</h2>
+
+                </div>
+
+                <div class="completion-progress">
+                    <div id="profileProgressBar"></div>
+                </div>
+
+            </section>
+
+
+            <form id="profileForm">
+
+
+                <!-- PERSONAL INFORMATION -->
+                <section class="professional-card">
+
+                    <div class="professional-section-heading">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div>
+                            <h2>Personal Information</h2>
+                            <p>Your basic contact and personal details.</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROFILE PHOTO -->
+                    <div class="profile-photo-section">
+
+                        <div class="profile-avatar" id="profileAvatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div class="photo-upload-info">
+
+                            <h3>Profile Photo</h3>
+
+                            <p>
+                                Upload a professional photo.
+                                JPG, PNG or WEBP.
+                            </p>
+
+                            <label for="profilePhotoInput" class="upload-file-btn">
+                                <i class="fa-solid fa-camera"></i>
+                                Upload Photo
+                            </label>
+
+                            <input
+                                type="file"
+                                id="profilePhotoInput"
+                                accept="image/png,image/jpeg,image/webp"
+                                hidden
+                            >
+
+                            <button
+                                type="button"
+                                id="removePhotoBtn"
+                                class="remove-file-btn">
+                                Remove Photo
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="professional-form-grid">
+
+                        <div class="form-group">
+                            <label for="profileName">Full Name *</label>
+
+                            <input
+                                type="text"
+                                id="profileName"
+                                placeholder="Enter your full name"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="profileEmail">Email Address</label>
+
+                            <input
+                                type="email"
+                                id="profileEmail"
+                                readonly
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="profilePhone">Phone Number *</label>
+
+                            <input
+                                type="tel"
+                                id="profilePhone"
+                                maxlength="10"
+                                pattern="[0-9]{10}"
+                                placeholder="Enter 10 digit number"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="profileLocation">Location</label>
+
+                            <input
+                                type="text"
+                                id="profileLocation"
+                                placeholder="Enter your location"
+                            >
+                        </div>
+
+
+                        <div class="form-group full-width">
+                            <label for="profileHeadline">Professional Headline</label>
+
+                            <input
+                                type="text"
+                                id="profileHeadline"
+                                placeholder="e.g. B.Sc AI Student | Aspiring Web Developer"
+                            >
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- RESUME UPLOAD -->
+                <section class="professional-card">
+
+                    <div class="professional-section-heading">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+
+                        <div>
+                            <h2>Resume / CV</h2>
+                            <p>Upload your latest professional resume.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="resume-upload-area">
+
+                        <div class="resume-upload-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+
+                        <h3>Upload Your Resume</h3>
+
+                        <p>
+                            Choose your resume in PDF, DOC or DOCX format.
+                        </p>
+
+                        <label for="resumeInput" class="upload-file-btn">
+                            <i class="fa-solid fa-upload"></i>
+                            Choose Resume
+                        </label>
+
+                        <input
+                            type="file"
+                            id="resumeInput"
+                            accept=".pdf,.doc,.docx"
+                            hidden
+                        >
+
+                        <p class="file-size-note">
+                            Maximum file size: 5 MB
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        id="resumeFileDetails"
+                        class="resume-file-details"
+                        style="display:none;">
+
+                        <div class="resume-file-icon">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+
+                        <div class="resume-file-info">
+                            <h4 id="resumeFileName">Resume.pdf</h4>
+                            <p id="resumeFileSize"></p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="removeResumeBtn"
+                            class="remove-file-btn">
+
+                            <i class="fa-solid fa-trash"></i>
+                            Remove
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- PROFESSIONAL SUMMARY -->
+                <section class="professional-card">
+
+                    <div class="professional-section-heading">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-address-card"></i>
+                        </div>
+
+                        <div>
+                            <h2>Professional Summary</h2>
+                            <p>Introduce yourself to potential employers.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="profileAbout">About Me</label>
+
+                        <textarea
+                            id="profileAbout"
+                            rows="5"
+                            placeholder="Write a professional introduction about yourself..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="careerObjective">Career Objective</label>
+
+                        <textarea
+                            id="careerObjective"
+                            rows="4"
+                            placeholder="Describe your career goals and the type of opportunity you are looking for..."
+                        ></textarea>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- EDUCATION -->
+                <section class="professional-card">
+
+                    <div class="professional-section-heading">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+
+                        <div>
+                            <h2>Education</h2>
+                            <p>Add your school, higher secondary and college details.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div id="educationContainer">
+
+                        <!-- EDUCATION ENTRY 1 -->
+                        <div class="repeatable-entry education-entry">
+
+                            <div class="repeatable-entry-heading">
+
+                                <h3>Education 1</h3>
+
+                                <button
+                                    type="button"
+                                    class="remove-entry-btn"
+                                    disabled>
+
+                                    <i class="fa-solid fa-trash"></i>
+                                    Remove
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="professional-form-grid">
+
+                                <div class="form-group">
+                                    <label>Qualification</label>
+
+                                    <input
+                                        type="text"
+                                        class="education-qualification"
+                                        placeholder="e.g. 10th, 12th, B.Sc"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label>School / College Name</label>
+
+                                    <input
+                                        type="text"
+                                        class="education-institution"
+                                        placeholder="Enter institution name"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label>Board / University</label>
+
+                                    <input
+                                        type="text"
+                                        class="education-board"
+                                        placeholder="Enter board or university"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label>Year of Completion</label>
+
+                                    <input
+                                        type="text"
+                                        class="education-year"
+                                        placeholder="e.g. 2023"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label>Percentage / CGPA</label>
+
+                                    <input
+                                        type="text"
+                                        class="education-score"
+                                        placeholder="e.g. 82%"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label>Group / Specialization</label>
+
+                                    <input
+                                        type="text"
+                                        class="education-specialization"
+                                        placeholder="e.g. Computer Science"
+                                    >
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="addEducationBtn"
+                        class="add-entry-btn">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Add Education
+
+                    </button>
+
+                </section>
+
+
+
+                <!-- SKILLS -->
+                <section class="professional-card">
+
+                    <div class="professional-section-heading">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+
+                        <div>
+                            <h2>Skills</h2>
+                            <p>Showcase your technical and professional skills.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="profileSkills">
+                            Technical & Professional Skills
+                        </label>
+
+                        <textarea
+                            id="profileSkills"
+                            rows="4"
+                            placeholder="e.g. HTML, CSS, JavaScript, Python, MS Office, Canva..."
+                        ></textarea>
+
+                        <p class="input-help">
+                            Separate your skills using commas.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- WORK EXPERIENCE -->
+                <section class="professional-card">
+
+                    <div class="professional-section-heading">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+
+                        <div>
+                            <h2>Work Experience & Internship</h2>
+                            <p>Add your previous experience or internship details.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="profileExperience">
+                            Work Experience / Internship
+                        </label>
+
+                        <textarea
+                            id="profileExperience"
+                            rows="4"
+                            placeholder="Mention your internship, work experience or training. Freshers can mention Fresher."
+                        ></textarea>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- PROJECTS -->
+                <section class="professional-card">
+
+                    <div class="professional-section-heading">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+
+                        <div>
+                            <h2>My Projects</h2>
+                            <p>Showcase your completed academic and personal projects.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div id="projectContainer">
+
+                        <!-- PROJECT ENTRY 1 -->
+                        <div class="repeatable-entry project-entry">
+
+                            <div class="repeatable-entry-heading">
+
+                                <h3>Project 1</h3>
+
+                                <button
+                                    type="button"
+                                    class="remove-entry-btn"
+                                    disabled>
+
+                                    <i class="fa-solid fa-trash"></i>
+                                    Remove
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="professional-form-grid">
+
+                                <div class="form-group">
+                                    <label>Project Title</label>
+
+                                    <input
+                                        type="text"
+                                        class="project-title"
+                                        placeholder="Enter project title"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label>Technologies Used</label>
+
+                                    <input
+                                        type="text"
+                                        class="project-technologies"
+                                        placeholder="e.g. HTML, CSS, JavaScript"
+                                    >
+                                </div>
+
+
+                                <div class="form-group full-width">
+                                    <label>Project Description (2–3 lines)</label>
+
+                                    <textarea
+                                        class="project-description"
+                                        rows="3"
+                                        maxlength="450"
+                                        placeholder="Write a short description about the project, its purpose and features..."
+                                    ></textarea>
+                                </div>
+
+
+                                <div class="form-group full-width">
+                                    <label>
+                                        <i class="fa-solid fa-link"></i>
+                                        GitHub / Live Project Link
+                                    </label>
+
+                                    <input
+                                        type="url"
+                                        class="project-link"
+                                        placeholder="https://github.com/username/project"
+                                    >
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="addProjectBtn"
+                        class="add-entry-btn">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Add Another Project
+
+                    </button>
+
+                </section>
+
+
+
+                <!-- PROFESSIONAL LINKS -->
+                <section class="professional-card">
+
+                    <div class="professional-section-heading">
+
+                        <div class="section-icon">
+                            <i class="fa-solid fa-link"></i>
+                        </div>
+
+                        <div>
+                            <h2>Professional Links</h2>
+                            <p>Connect your professional profiles and portfolio.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="professional-form-grid">
+
+                        <div class="form-group">
+
+                            <label for="profileLinkedIn">
+                                <i class="fa-brands fa-linkedin"></i>
+                                LinkedIn Profile
+                            </label>
+
+                            <input
+                                type="url"
+                                id="profileLinkedIn"
+                                placeholder="https://linkedin.com/in/yourprofile"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="profileGitHub">
+                                <i class="fa-brands fa-github"></i>
+                                GitHub Profile
+                            </label>
+
+                            <input
+                                type="url"
+                                id="profileGitHub"
+                                placeholder="https://github.com/yourusername"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label for="profilePortfolio">
+                                <i class="fa-solid fa-globe"></i>
+                                Portfolio Website
+                            </label>
+
+                            <input
+                                type="url"
+                                id="profilePortfolio"
+                                placeholder="https://yourportfolio.com"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- LEGACY FIELDS FOR EXISTING PROFILE SCRIPT -->
+                <div hidden>
+
+                    <input type="text" id="profileEducation">
+                    <input type="text" id="profileInstitution">
+                    <input type="text" id="profileGraduation">
+                    <input type="text" id="profilePercentage">
+
+                    <textarea id="profileProjects"></textarea>
+
+                </div>
+
+
+
+                <!-- SAVE PROFILE -->
+                <div class="profile-save-section">
+
+                    <p id="profileMessage"></p>
+
+                    <button type="submit" class="save-profile-btn">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Professional Profile
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/profile.js"></script>
+    <script src="js/mobile-menu.js"></script>
+</body>
+
+</html>

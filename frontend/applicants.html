@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Applicants | CareerHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/recruiter.css">
+    <link rel="stylesheet" href="css/applicants.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <button type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <a href="recruiter.html" class="logo">
+            Career<span>Hub.</span>
+        </a>
+
+        <div class="header-right">
+
+            <span>
+                <i class="fa-solid fa-building"></i>
+                Recruiter
+            </span>
+
+            <button id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD LAYOUT -->
+    <div class="dashboard-layout">
+
+
+        <!-- RECRUITER SIDEBAR -->
+        <aside class="sidebar">
+
+            <h3>RECRUITER MENU</h3>
+
+            <a href="recruiter.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </a>
+
+            <a href="post-job.html">
+                <i class="fa-solid fa-plus"></i>
+                Post a Job
+            </a>
+
+            <a href="manage-jobs.html">
+                <i class="fa-solid fa-briefcase"></i>
+                Manage Jobs
+            </a>
+
+            <a href="applicants.html" class="active">
+                <i class="fa-solid fa-users"></i>
+                Applicants
+            </a>
+
+            <a href="recruiter-settings.html">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </aside>
+
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-content">
+
+            <div class="applicants-container">
+
+
+                <!-- PAGE HEADING -->
+                <div class="applicants-header">
+
+                    <div>
+                        <h1>Applicants</h1>
+
+                        <p>
+                            Review and manage candidates who applied for your jobs.
+                        </p>
+                    </div>
+
+                    <a href="recruiter.html" class="back-dashboard-btn">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back to Dashboard
+                    </a>
+
+                </div>
+
+
+
+                <!-- APPLICANT STATISTICS -->
+                <div class="applicant-stats">
+
+
+                    <div class="applicant-stat-card">
+
+                        <h2 id="totalApplicantsCount">0</h2>
+
+                        <p>Total Applicants</p>
+
+                    </div>
+
+
+                    <div class="applicant-stat-card">
+
+                        <h2 id="pendingApplicantsCount">0</h2>
+
+                        <p>Pending Review</p>
+
+                    </div>
+
+
+                    <div class="applicant-stat-card">
+
+                        <h2 id="shortlistedApplicantsCount">0</h2>
+
+                        <p>Shortlisted</p>
+
+                    </div>
+
+
+                    <div class="applicant-stat-card">
+
+                        <h2 id="rejectedApplicantsCount">0</h2>
+
+                        <p>Rejected</p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- APPLICATION HISTORY -->
+                <section class="applicants-section">
+
+                    <div class="applicants-section-header">
+
+                        <h2>Application History</h2>
+
+                        <select id="applicantStatusFilter">
+
+                            <option value="All">All Applicants</option>
+
+                            <option value="Pending">Pending</option>
+
+                            <option value="Shortlisted">Shortlisted</option>
+
+                            <option value="Rejected">Rejected</option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- APPLICANTS TABLE -->
+                    <div class="applicants-table-wrapper">
+
+                        <table class="applicants-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Candidate</th>
+                                    <th>Email</th>
+                                    <th>Job Position</th>
+                                    <th>Applied Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="applicantsTable">
+
+                                <tr>
+                                    <td colspan="6">
+                                        Loading applicants...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <p id="applicantsMessage"></p>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- LOGOUT -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const logoutBtn =
+                document.getElementById("logoutBtn");
+
+            if (logoutBtn) {
+
+                logoutBtn.addEventListener("click", function () {
+
+                    localStorage.removeItem("careerHubCurrentUser");
+
+                    window.location.href = "login.html";
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+
+
+    <!-- EXISTING APPLICANTS FUNCTIONALITY -->
+    <script src="js/applicants.js"></script>
+
+    <!-- MOBILE SIDEBAR TOGGLE -->
+    <script src="js/mobile-menu.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recruiter Settings - CareerHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/recruiter.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <button type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="recruiter.html" class="logo">
+            Career<span>Hub.</span>
+        </a>
+
+        <div class="header-right">
+
+            <span>
+                <i class="fa-solid fa-building"></i>
+                Recruiter
+            </span>
+
+            <button id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD LAYOUT -->
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h3>RECRUITER MENU</h3>
+
+            <a href="recruiter.html">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </a>
+
+            <a href="post-job.html">
+                <i class="fa-solid fa-plus"></i>
+                Post a Job
+            </a>
+
+            <a href="manage-jobs.html">
+                <i class="fa-solid fa-briefcase"></i>
+                Manage Jobs
+            </a>
+
+            <a href="applicants.html">
+                <i class="fa-solid fa-users"></i>
+                Applicants
+            </a>
+
+            <a href="recruiter-settings.html" class="active">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-content">
+
+            <div class="welcome-section">
+
+                <div>
+                    <h1>Recruiter Settings</h1>
+                    <p>Manage your account and notification preferences.</p>
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE SECTION -->
+            <section class="recruiter-setting-card">
+
+                <h2>
+                    <i class="fa-solid fa-user-tie"></i>
+                    Recruiter Profile
+                </h2>
+
+                <div class="setting-profile-info">
+
+                    <div>
+                        <label>Recruiter Name</label>
+                        <p id="recruiterName">Recruiter</p>
+                    </div>
+
+                    <div>
+                        <label>Email Address</label>
+                        <p id="recruiterEmail">-</p>
+                    </div>
+
+                    <div>
+                        <label>Account Type</label>
+                        <p>Recruiter Account</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- NOTIFICATION SETTINGS -->
+            <section class="recruiter-setting-card">
+
+                <h2>
+                    <i class="fa-solid fa-bell"></i>
+                    Notification Preferences
+                </h2>
+
+
+                <div class="recruiter-setting-item">
+
+                    <div>
+                        <h3>New Applicant Notifications</h3>
+                        <p>Get notified when candidates apply for your jobs.</p>
+                    </div>
+
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="newApplicantAlerts">
+                        <span class="toggle-slider"></span>
+                    </label>
+
+                </div>
+
+
+                <div class="recruiter-setting-item">
+
+                    <div>
+                        <h3>Job Status Updates</h3>
+                        <p>Receive updates about your job postings.</p>
+                    </div>
+
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="jobStatusAlerts">
+                        <span class="toggle-slider"></span>
+                    </label>
+
+                </div>
+
+
+                <div class="recruiter-setting-item">
+
+                    <div>
+                        <h3>Weekly Applicant Summary</h3>
+                        <p>Receive a weekly summary of your applicants.</p>
+                    </div>
+
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="weeklySummary">
+                        <span class="toggle-slider"></span>
+                    </label>
+
+                </div>
+
+
+                <button type="button" id="saveRecruiterSettings" class="save-settings-btn">
+
+                    <i class="fa-solid fa-check"></i>
+                    Save Preferences
+
+                </button>
+
+                <p id="recruiterSettingsMessage"></p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/recruiter-settings.js"></script>
+    <script src="js/mobile-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CareerHub</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="dashboard-header">
+    <button type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open menu"
+        aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <a href="index.html" class="logo">Career<span>Hub.</span></a>
+
+    <div class="header-right">
+        <span><i class="fa-solid fa-user-circle"></i> Job Seeker</span>
+        <button id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+</header>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <h3>MENU</h3>
+
+        <a href="dashboard.html" class="active">
+            <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+
+        <a href="./jobs.html">
+            <i class="fa-solid fa-magnifying-glass"></i> Find Jobs
+        </a>
+
+        <a href="./applications.html">
+            <i class="fa-solid fa-file-lines"></i> My Applications
+        </a>
+
+        <a href="./profile.html">
+            <i class="fa-solid fa-user"></i> My Profile
+        </a>
+
+        <a href="settings.html">
+            <i class="fa-solid fa-gear"></i> Settings
+        </a>
+    </aside>
+
+    <main class="dashboard-content">
+
+        <div class="welcome-section">
+            <div>
+                <h1>Welcome Back!</h1>
+                <p>Track your job search and explore new opportunities.</p>
+            </div>
+
+            <a href="jobs.html" class="browse-btn">
+                <i class="fa-solid fa-search"></i> Browse Jobs
+            </a>
+        </div>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <div>
+                    <p>Applied Jobs</p>
+                    <h2 id="appliedCount">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <p>Pending</p>
+                    <h2 id="pendingCount">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-check-circle"></i>
+                </div>
+                <div>
+                    <p>Shortlisted</p>
+                    <h2 id="shortlistedCount">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="recent-section">
+
+            <div class="section-heading">
+                <h2>Recent Applications</h2>
+                <a href="applications.html">View All</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Job Position</th>
+                            <th>Company</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applicationTable">
+                        <tr>
+                            <td colspan="4" class="empty-message">
+                                No applications yet. Start exploring jobs!
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+<script src="js/mobile-menu.js"></script>
+</body>
+</html>

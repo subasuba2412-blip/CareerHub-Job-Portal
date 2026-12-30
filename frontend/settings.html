@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - CareerHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        
+        <button type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="logo">Career<span>Hub.</span></div>
+        
+        <div class="header-right">
+            <span id="settingsUserName">Job Seeker</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <h3>MENU</h3>
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <a href="jobs.html">
+                <i class="fa-solid fa-magnifying-glass"></i> Find Jobs
+            </a>
+
+            <a href="applications.html">
+                <i class="fa-solid fa-file-lines"></i> My Applications
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i> My Profile
+            </a>
+
+            <a href="settings.html" class="active">
+                <i class="fa-solid fa-gear"></i> Settings
+            </a>
+        </aside>
+
+        <main class="dashboard-content">
+
+            <div class="settings-heading">
+                <h1>Account Settings</h1>
+                <p>Manage your notification preferences.</p>
+            </div>
+
+            <section class="settings-card">
+
+                <h2>
+                    <i class="fa-solid fa-bell"></i>
+                    Notification Preferences
+                </h2>
+
+                <div class="setting-item">
+                    <div>
+                        <h3>Email Notifications</h3>
+                        <p>Receive important updates through email.</p>
+                    </div>
+
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="emailNotifications">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div>
+                        <h3>Job Alerts</h3>
+                        <p>Get notified about new job opportunities.</p>
+                    </div>
+
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="jobAlerts">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div>
+                        <h3>Application Updates</h3>
+                        <p>Receive updates when your application status changes.</p>
+                    </div>
+
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="applicationUpdates">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <button type="button" id="saveSettingsBtn" class="save-settings-btn">
+                    <i class="fa-solid fa-check"></i> Save Preferences
+                </button>
+
+                <p id="settingsMessage"></p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/settings.js"></script>
+    <script src="js/mobile-menu.js"></script>
+</body>
+</html>
